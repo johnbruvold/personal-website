@@ -1,68 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pip: #ffb642;
+  --color-pip-dim: #a8741f;
+  --color-pip-faint: rgb(255 182 66 / 0.14);
+  --color-screen: #0c0904;
+  --font-pip: "Share Tech Mono", ui-monospace, monospace;
+}
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+  font-family: var(--font-pip);
+  background: #050402;
+  color: var(--color-pip);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
+html,
+body,
+#root {
+  height: 100%;
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+::selection {
+  background: var(--color-pip);
+  color: var(--color-screen);
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+/* ---------- CRT screen ---------- */
+.crt {
+  position: relative;
+  background:
+    radial-gradient(ellipse at center, rgb(255 182 66 / 0.09) 0%, transparent 70%),
+    var(--color-screen);
+  text-shadow:
+    0 0 2px rgb(255 182 66 / 0.85),
+    0 0 10px rgb(255 182 66 / 0.35);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+/* scanlines */
+.crt::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0px,
+    rgb(0 0 0 / 0) 2px,
+    rgb(0 0 0 / 0.28) 3px
+  );
+}
+
+/* vignette */
+.crt::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 41;
+  box-shadow: inset 0 0 140px 30px rgb(0 0 0 / 0.85);
+  /* flicker lives on this overlay, not on .crt itself: animating an
+     ancestor's opacity breaks the images' mix-blend-mode */
+  animation: flicker 6s infinite steps(1);
+}
+
+/* the slow bright band that rolls down the screen */
+.crt-band {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15%;
+  height: 15%;
+  z-index: 39;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(255 182 66 / 0.06),
+    transparent
+  );
+  animation: band 7s linear infinite;
+}
+
+@keyframes band {
+  to {
+    transform: translateY(800%);
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+}
+
+@keyframes flicker {
+  0%, 100% { background: transparent; }
+  41% { background: rgb(0 0 0 / 0.06); }
+  42% { background: transparent; }
+  77% { background: rgb(0 0 0 / 0.03); }
+}
+
+/* content "boots" in when the tab or item changes */
+.boot {
+  animation: boot 0.35s ease-out;
+}
+@keyframes boot {
+  0% { opacity: 0; filter: brightness(2.2); clip-path: inset(0 0 100% 0); }
+  60% { opacity: 1; }
+  100% { opacity: 1; filter: none; clip-path: inset(0 0 0 0); }
+}
+
+.cursor::after {
+  content: "▌";
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- images rendered as amber phosphor ----------
+   The SVG filters (#pip-lineart / #pip-silhouette) live in App.tsx. */
+img.lineart {
+  filter: url(#pip-lineart) drop-shadow(0 0 5px rgb(255 182 66 / 0.55));
+}
+img.silhouette {
+  filter: url(#pip-silhouette) drop-shadow(0 0 5px rgb(255 182 66 / 0.55));
+}
+
+/* scrollbars */
+.pip-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-pip-dim) transparent;
+}
+.pip-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.pip-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-pip-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt::after,
+  .crt-band,
+  .boot,
+  .cursor::after {
+    animation: none;
   }
 }
