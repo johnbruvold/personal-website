@@ -22,9 +22,9 @@ function InventoryList({ items, selected, onSelectItem }: Props) {
             role="option"
             aria-selected={active}
             tabIndex={-1}
-            className={`flex cursor-pointer items-center gap-3 px-3 py-1.5 text-lg uppercase tracking-wide transition-colors duration-75 md:text-xl ${
+            className={`flex cursor-pointer items-center gap-3 px-3 py-1.5 text-lg md:text-xl ${
               active
-                ? "bg-pip text-screen [text-shadow:none] shadow-[0_0_14px_rgb(255_182_66/0.55)]"
+                ? "bg-pip text-screen [text-shadow:none]"
                 : "hover:bg-pip-faint"
             }`}
             onMouseEnter={() => onSelectItem(item)}

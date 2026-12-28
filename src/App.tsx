@@ -44,7 +44,7 @@ const Menus: Record<string, Item[]> = {
           LOC: "BERKELEY,CA",
         },
         description:
-          "Tutoring students in Data 8 with 1 on 1 help for a small group, grading coursework, and answering questions in class sessions of 40+ students. Strengthening student understanding of Python, visualization, probability, and inference; 87% of my students reported increased confidence in the material.",
+          "I'm on course staff for Data 8, Berkeley's intro data science class. I tutor a small group 1 on 1, help grade, and answer questions in class sessions of 40+ people. It's mostly Python, visualization, probability, and inference. 87% of students said they felt more confident with the material.",
         image: "Comprehension_Perk.png",
       },
       {
@@ -56,7 +56,7 @@ const Menus: Record<string, Item[]> = {
           LOC: "CARLSBAD,CA",
         },
         description:
-          "Developed and optimized an ex vivo corneal permeability assay using Ussing chambers and porcine corneas to screen compounds for the Fuchs Endothelial Corneal Dystrophy (FECD) program. Validated assay conditions with fluorescent dye controls on a BioTek Cytation 5, screened candidates, and coordinated LC-MS analysis with a CRO. Also engineered a qPCR gene expression assay, from cell culture and dosing to RNA extraction and ΔΔCt analysis in GraphPad Prism.",
+          "Spent the summer working on their program for Fuchs Endothelial Corneal Dystrophy (FECD), a disease of the cornea. I set up an assay that measures how well a compound gets through a pig cornea mounted in an Ussing chamber, tested it with fluorescent dyes first, then ran the actual drug candidates and sent samples out for LC-MS. I also built a qPCR assay for gene expression, which meant growing and dosing the cells, extracting RNA, and doing the analysis in Prism.",
         image: "labcoat.png",
       },
       {
@@ -80,7 +80,7 @@ const Menus: Record<string, Item[]> = {
           POS: "CO-FOUNDER & PM",
         },
         description:
-          "Organized club meetings and gathered funding to raise interest in Berkeley’s new Department of Neuroscience. Present novel and interesting papers in the Neuroscience field to a group of students. As a Project Manager, I lead student consulting teams on contract engagements with biotech and medtech companies: Ariadne Bio (market research for a novel apathy therapeutic across Parkinson's, Alzheimer's, and late-life depression), Onward Medical (a technology landscape assessment of sensors and wearables for spinal cord injury therapies), Cognixion (market and reimbursement analysis for a 510(k)-cleared smart EEG platform), and Soundbites PBC (a growth roadmap and $15M Series A fundraising strategy).",
+          "Organized club meetings and gathered funding to raise interest in Berkeley’s new Department of Neuroscience. Present novel and interesting papers in the Neuroscience field to a group of students. I also run consulting projects where a team of students works with a neuro or biotech company. Right now that's Ariadne Bio (is there a market for a drug that treats apathy in Parkinson's, Alzheimer's, and late-life depression?) and Onward Medical (which sensors and wearables could work with their spinal cord injury therapies). Before that I worked with Cognixion on the market for their EEG platform, and with Soundbites on a growth plan and Series A strategy.",
         image: "Speech.png",
       },
       {
@@ -92,7 +92,7 @@ const Menus: Record<string, Item[]> = {
           POS: "RESEARCHER",
         },
         description:
-          "Worked on the optimization of genetically encoded voltage sensors with Eric Schrieter. Learned techniques and computational methods in protein engineering, as well as fluorescent microscopy and electrophysiology. Culminated in a 15-minute seminar given to researchers at Janelia and a separate poster session. ",
+          "Worked on the optimization of genetically encoded voltage sensors with Eric Schreiter. Learned techniques and computational methods in protein engineering, as well as fluorescent microscopy and electrophysiology. Culminated in a 15-minute seminar given to researchers at Janelia and a separate poster session. ",
         image: "Chemist.png",
       },
       {
@@ -162,7 +162,7 @@ const Menus: Record<string, Item[]> = {
           LNK: "https://protein-prediction-myo5ouhu4bsclyjdhrweub.streamlit.app/",
         },
         description:
-          "A Streamlit app that predicts which of the 7 Enzyme Commission (EC) classes a protein belongs to from its sequence alone. Sequences pulled from UniProtKB are turned into features like amino acid composition, molecular weight, hydrophobicity, secondary structure, and 3-mer frequencies, then classified with a Random Forest or SVM. Paste in a protein or DNA sequence and get a prediction with per-class probabilities. Done with scikit-learn, Biopython, and Streamlit.",
+          "Paste in a protein or DNA sequence and it guesses which of the 7 enzyme classes it belongs to, using nothing but the sequence. I pulled the training sequences from UniProtKB and turned each one into numbers (amino acid composition, weight, hydrophobicity, 3-mer counts, etc). You can pick between a Random Forest and an SVM and see how sure the model is about each class. Done with scikit-learn, Biopython, and Streamlit.",
         image: "LivingAnatomy.png",
       },
     ],
@@ -251,9 +251,8 @@ function App() {
   const time = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
 
   return (
-    <div className="flex h-full items-center justify-center p-0 md:p-6">
-      <main className="crt flex h-full w-full max-w-7xl flex-col overflow-hidden px-4 pt-4 pb-3 md:rounded-[28px] md:border md:border-pip-dim/40 md:px-10 md:pt-7 md:pb-5">
-        <div className="crt-band" />
+    <div className="flex h-full justify-center">
+      <main className="crt flex h-full w-full max-w-7xl flex-col overflow-hidden px-4 pt-4 pb-3 md:px-10 md:pt-7 md:pb-5">
         {/* Recolor images to amber phosphor. lineart: dark lines glow, light
             fill turns transparent. silhouette: whole opaque shape glows. */}
         <svg width="0" height="0" className="absolute" aria-hidden="true">
@@ -274,9 +273,14 @@ function App() {
 
         {/* ---- Top tab bar ---- */}
         <header className="relative shrink-0">
-          <div className="mb-1 flex items-end justify-between text-xs tracking-[0.3em] text-pip-dim uppercase md:text-sm">
+          <div className="mb-3 flex items-baseline justify-between text-lg md:text-xl">
             <span>Jack Bruvold</span>
-            <span className="hidden sm:inline">Pip-OS v7.1.0.8</span>
+            <a
+              href="mailto:johnbruvold@berkeley.edu"
+              className="hidden text-base text-pip-dim hover:text-pip sm:inline"
+            >
+              johnbruvold@berkeley.edu
+            </a>
           </div>
           <nav className="flex items-end border-b-2 border-pip" role="tablist">
             {TABS.map((menu) => {
@@ -287,7 +291,7 @@ function App() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => switchMenu(menu)}
-                  className={`relative -mb-0.5 flex-1 cursor-pointer px-1 py-1.5 text-sm tracking-widest uppercase transition-opacity sm:text-lg md:text-2xl ${
+                  className={`relative -mb-0.5 flex-1 cursor-pointer px-1 py-1.5 text-sm sm:text-lg md:text-2xl ${
                     active
                       ? "border-x-2 border-t-2 border-pip bg-screen"
                       : "border-x-2 border-t-2 border-transparent opacity-50 hover:opacity-100"
@@ -318,22 +322,13 @@ function App() {
         </section>
 
         {/* ---- Bottom status bar ---- */}
-        <footer className="grid shrink-0 grid-cols-[auto_1fr_auto] items-center gap-2 text-xs uppercase sm:text-sm md:gap-3 md:text-base">
+        <footer className="flex shrink-0 items-center justify-between text-xs sm:text-sm md:text-base">
           <div className="bg-pip-faint px-3 py-1">GPA 3.96/4.00</div>
-          <div className="flex items-center gap-3 bg-pip-faint px-3 py-1">
-            <span className="shrink-0">Level 3</span>
-            <div className="h-3 flex-1 border border-pip p-px">
-              <div className="h-full w-3/4 bg-pip shadow-[0_0_8px_rgb(255_182_66/0.7)]" />
-            </div>
-          </div>
           <div className="bg-pip-faint px-3 py-1 tabular-nums">
             <span className="hidden sm:inline">{date} </span>
             {time}
           </div>
         </footer>
-        <p className="mt-2 hidden shrink-0 text-center text-xs tracking-widest text-pip-dim uppercase md:block">
-          ◂ ▸ switch tabs &nbsp;·&nbsp; ▴ ▾ select item &nbsp;·&nbsp; hover or click to inspect
-        </p>
       </main>
     </div>
   );

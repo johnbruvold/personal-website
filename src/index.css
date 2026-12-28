@@ -35,8 +35,7 @@ body,
     radial-gradient(ellipse at center, rgb(255 182 66 / 0.09) 0%, transparent 70%),
     var(--color-screen);
   text-shadow:
-    0 0 2px rgb(255 182 66 / 0.85),
-    0 0 10px rgb(255 182 66 / 0.35);
+    0 0 6px rgb(255 182 66 / 0.25);
 }
 
 /* scanlines */
@@ -61,41 +60,7 @@ body,
   position: absolute;
   inset: 0;
   z-index: 41;
-  box-shadow: inset 0 0 140px 30px rgb(0 0 0 / 0.85);
-  /* flicker lives on this overlay, not on .crt itself: animating an
-     ancestor's opacity breaks the images' mix-blend-mode */
-  animation: flicker 6s infinite steps(1);
-}
-
-/* the slow bright band that rolls down the screen */
-.crt-band {
-  pointer-events: none;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -15%;
-  height: 15%;
-  z-index: 39;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgb(255 182 66 / 0.06),
-    transparent
-  );
-  animation: band 7s linear infinite;
-}
-
-@keyframes band {
-  to {
-    transform: translateY(800%);
-  }
-}
-
-@keyframes flicker {
-  0%, 100% { background: transparent; }
-  41% { background: rgb(0 0 0 / 0.06); }
-  42% { background: transparent; }
-  77% { background: rgb(0 0 0 / 0.03); }
+  box-shadow: inset 0 0 120px 10px rgb(0 0 0 / 0.5);
 }
 
 /* content "boots" in when the tab or item changes */
@@ -108,22 +73,13 @@ body,
   100% { opacity: 1; filter: none; clip-path: inset(0 0 0 0); }
 }
 
-.cursor::after {
-  content: "▌";
-  margin-left: 2px;
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
 /* ---------- images rendered as amber phosphor ----------
    The SVG filters (#pip-lineart / #pip-silhouette) live in App.tsx. */
 img.lineart {
-  filter: url(#pip-lineart) drop-shadow(0 0 5px rgb(255 182 66 / 0.55));
+  filter: url(#pip-lineart) drop-shadow(0 0 3px rgb(255 182 66 / 0.3));
 }
 img.silhouette {
-  filter: url(#pip-silhouette) drop-shadow(0 0 5px rgb(255 182 66 / 0.55));
+  filter: url(#pip-silhouette) drop-shadow(0 0 3px rgb(255 182 66 / 0.3));
 }
 
 /* scrollbars */
@@ -139,10 +95,7 @@ img.silhouette {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crt::after,
-  .crt-band,
-  .boot,
-  .cursor::after {
+  .boot {
     animation: none;
   }
 }
